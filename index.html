@@ -343,6 +343,8 @@
 
         @media (max-width: 900px) {
             .sidebar { width: 100%; max-width: 400px; }
+            .podcast-hint { display: none; color: #9aa4ad; font-size: 0.8rem; margin-bottom: 18px; line-height: 1.6; }
+            #episodeName[style*="block"] + .podcast-hint { display: block; }
         }
     </style>
 </head>
@@ -392,6 +394,7 @@
                 <div class="player-info">
                     <h3 id="mainStationName">Esma3 Fm</h3>
                     <div id="episodeName" class="episode-title"></div>
+                    <div class="podcast-hint">ضغطة = محطة • 2 = حلقة عشوائية/السابقة • 3 = أول حلقة • 4 = الحلقة بعدها/قبلها بالترتيب</div>
                     <p id="mainStatusText">اختر إذاعة للبدء</p>
                     <p id="errorMsg">الإذاعة لا تستجيب، تأكد من اتصالك</p>
                 </div>
