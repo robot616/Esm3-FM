@@ -341,10 +341,12 @@
 
         #errorMsg { color: #ff4d4d; margin-top: 15px; display: none; font-weight: bold; font-size: 1rem; }
 
+        .podcast-note { display: none; position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); width: 92%; max-width: 560px; background: #000; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 10px 16px; color: #c9d1d9; font-size: 0.85rem; line-height: 1.8; text-align: center; z-index: 50; }
+        .podcast-note b { color: var(--primary); }
+        body:has(#episodeName[style*="block"]) .podcast-note { display: block; }
+
         @media (max-width: 900px) {
             .sidebar { width: 100%; max-width: 400px; }
-            .podcast-hint { display: none; color: #9aa4ad; font-size: 0.8rem; margin-bottom: 18px; line-height: 1.6; }
-            #episodeName[style*="block"] + .podcast-hint { display: block; }
         }
     </style>
 </head>
@@ -394,7 +396,6 @@
                 <div class="player-info">
                     <h3 id="mainStationName">Esma3 Fm</h3>
                     <div id="episodeName" class="episode-title"></div>
-                    <div class="podcast-hint">ضغطة = محطة • 2 = حلقة عشوائية/السابقة • 3 = أول حلقة • 4 = الحلقة بعدها/قبلها بالترتيب</div>
                     <p id="mainStatusText">اختر إذاعة للبدء</p>
                     <p id="errorMsg">الإذاعة لا تستجيب، تأكد من اتصالك</p>
                 </div>
@@ -423,6 +424,8 @@
             </div>
 
             <audio id="audioPlayer" preload="none"></audio>
+
+            <div class="podcast-note"><b>التنقل بين الحلقات</b><br>ضغطة: المحطة التالية/السابقة • ضغطتان: حلقة عشوائية/الرجوع للسابقة • ثلاث ضغطات: أول حلقة • أربع ضغطات: الحلقة التالية/السابقة بالترتيب</div>
         </main>
     </div>
 
