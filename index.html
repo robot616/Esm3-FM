@@ -621,7 +621,7 @@
             }
             if (tempEpisode) checkUrl = tempEpisode.url;
 
-            if ((isPageTainted || (checkUrl && checkUrl.startsWith('http://'))) && !window.isRecoveringState) {
+            if (isPageTainted && !window.isRecoveringState) {
                 let tempHistory = [...randomHistory];
                 if (currentStationIndex !== index && !isGoingBack) {
                     tempHistory = [];
